@@ -1,0 +1,129 @@
+
+/* ResearchIQ - Dark Navy & Purple Theme */
+
+.stApp {
+    background: linear-gradient(135deg, #080d1c, #11152b, #191333);
+    color: #f8fafc;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+.block-container {
+    padding-top: 2rem;
+    max-width: 1200px;
+}
+
+h1 {
+    color: #c4b5fd !important;
+    font-weight: 800 !important;
+}
+
+h2, h3 {
+    color: #e2e8f0 !important;
+}
+
+p, label, .stMarkdown {
+    color: #cbd5e1;
+}
+
+div.stButton > button {
+    background: linear-gradient(90deg, #6d28d9, #9333ea);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.65rem 1.5rem;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+div.stButton > button:hover {
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    border: none;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #9333ea55;
+}
+
+.stTextArea textarea {
+    background: #171b32 !important;
+    color: white !important;
+    border: 1px solid #6d28d9 !important;
+    border-radius: 12px !important;
+}
+
+.stFileUploader {
+    background: #171b32;
+    border: 1px dashed #9333ea;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+[data-testid="stFileUploader"] section {
+    background: transparent;
+}
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+hr {
+    border-color: #37305d;
+}
+
+footer {
+    visibility: hidden;
+}
+
+/* Glowing Heading Effect */
+
+h1 {
+    color: #e9d5ff !important;
+    text-shadow:
+        0 0 5px #a855f7,
+        0 0 10px #a855f7,
+        0 0 20px #9333ea,
+        0 0 40px #7e22ce;
+    font-weight: 800 !important;
+}
+
+h2, h3 {
+    color: #d8b4fe !important;
+    text-shadow:
+        0 0 5px #9333ea,
+        0 0 12px #7e22ce;
+}
+
+/* Premium PDF Upload Button */
+
+[data-testid="stFileUploader"] {
+    background: linear-gradient(135deg, #17152f, #241744);
+    border: 2px dashed #a855f7;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 0 15px #9333ea33;
+    transition: 0.3s ease;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: #d8b4fe;
+    box-shadow: 0 0 25px #a855f766;
+}
+
+/* Browse Files Button */
+
+[data-testid="stFileUploader"] button {
+    background: linear-gradient(90deg, #7c3aed, #c026d3) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    padding: 10px 22px !important;
+    box-shadow: 0 0 12px #a855f766;
+}
+
+[data-testid="stFileUploader"] button:hover {
+    background: linear-gradient(90deg, #9333ea, #e879f9) !important;
+    box-shadow: 0 0 22px #c026d3aa;
+    transform: translateY(-2px);
+}

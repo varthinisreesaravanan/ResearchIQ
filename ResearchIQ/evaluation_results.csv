@@ -1,0 +1,408 @@
+Question,Retrieved Source,Page,Retrieved Content,Is Relevant? (Yes/No)
+What is Retrieval Augmented Generation?,2402.19473.pdf,0,"tory [29]. The retrievable knowledge acts as non-parametric
+memory, which is easily updatable, accommodates extensive
+long-tail knowledge, and can encode confidential data. More-
+over, retrieval can lower generation costs. RAG can reduce
+the size of large models [30], support long contexts [31], and
+eliminate certain generation steps [32].
+A typical RAG process is depicted in Fig. 1. Given an input
+query, the retriever identifies relevant data sources, and the re-
+trieved information interacts with the generator to improve the
+generation process. There are several foundational paradigms
+(foundations in short) according to how the retrieved results
+augment the generation: they can serve as augmented input
+to the generator [33], [34]; they can join at the middle
+stage of generation as latent representations [35], [36]; they
+can contribute to the final generation results in the form of
+logits [37], [38]; they can even influence or omit certain",Yes
+What is Retrieval Augmented Generation?,2312.10997.pdf,16,"retrieval-generation synergy,” arXiv preprint arXiv:2305.15294, 2023.
+[15] X. Wang, Q. Yang, Y. Qiu, J. Liang, Q. He, Z. Gu, Y. Xiao,
+and W. Wang, “Knowledgpt: Enhancing large language models with
+retrieval and storage access on knowledge bases,” arXiv preprint
+arXiv:2308.11761, 2023.
+[16] A. H. Raudaschl, “Forget rag, the future
+is rag-fusion,” https://towardsdatascience.com/
+forget-rag-the-future-is-rag-fusion-1147298d8ad1, 2023.
+[17] X. Cheng, D. Luo, X. Chen, L. Liu, D. Zhao, and R. Yan, “Lift
+yourself up: Retrieval-augmented text generation with self memory,”
+arXiv preprint arXiv:2305.02437, 2023.
+[18] S. Wang, Y. Xu, Y. Fang, Y. Liu, S. Sun, R. Xu, C. Zhu, and
+M. Zeng, “Training data is more valuable than you think: A simple
+and effective method by retrieving from training data,” arXiv preprint
+arXiv:2203.08773, 2022.
+[19] X. Li, E. Nie, and S. Liang, “From classification to generation:
+Insights into crosslingual retrieval augmented icl,” arXiv preprint
+arXiv:2311.06595, 2023.",Yes
+What is Retrieval Augmented Generation?,2402.19473.pdf,8,"retrieval-augmented generator iteratively to form an expansive
+memory pool, from which a memory selector picks an output
+to inform the next generation cycle. RAT [189] initially
+generates content by an LLM with a zero-shot CoT prompt,
+then revises each thought step by retrieving knowledge from
+external knowledge base.
+IV. APPLICATIONS
+In this section, we focus on RAG applications spanning
+various modalities. To echo with the taxonomy of RAG
+foundations and enhancements, we also demonstrate their
+utilization across different tasks in Table I.
+A. RAG for Text
+To begin with, text generation is among the most important
+and widely deployed applications for RAG. Here we introduce
+popular works for seven tasks, respectively.
+1) Question Answering: Question answering involves the
+process of providing responses to posed questions by drawing
+from a vast and comprehensive collection of textual sources.
+FiD [35] and REALM [33] identify the top-k most pertinent",Yes
+What is Retrieval Augmented Generation?,2402.19473.pdf,0,"enhances the generation process by retrieving relevant objects
+from available data stores, leading to higher accuracy and better
+robustness. In this paper, we comprehensively review existing
+efforts that integrate RAG techniques into AIGC scenarios. We
+first classify RAG foundations according to how the retriever
+augments the generator, distilling the fundamental abstrac-
+tions of the augmentation methodologies for various retrievers
+and generators. This unified perspective encompasses all RAG
+scenarios, illuminating advancements and pivotal technologies
+that help with potential future progress. We also summarize
+additional enhancements methods for RAG, facilitating effective
+engineering and implementation of RAG systems. Then from
+another view, we survey on practical applications of RAG across
+different modalities and tasks, offering valuable references for
+researchers and practitioners. Furthermore, we introduce the
+benchmarks for RAG, discuss the limitations of current RAG",Yes
+What is Retrieval Augmented Generation?,2312.10997.pdf,0,"generation, particularly for knowledge-intensive tasks, and allows
+for continuous knowledge updates and integration of domain-
+specific information. RAG synergistically merges LLMs’ intrin-
+sic knowledge with the vast, dynamic repositories of external
+databases. This comprehensive review paper offers a detailed
+examination of the progression of RAG paradigms, encompassing
+the Naive RAG, the Advanced RAG, and the Modular RAG.
+It meticulously scrutinizes the tripartite foundation of RAG
+frameworks, which includes the retrieval, the generation and the
+augmentation techniques. The paper highlights the state-of-the-
+art technologies embedded in each of these critical components,
+providing a profound understanding of the advancements in RAG
+systems. Furthermore, this paper introduces up-to-date evalua-
+tion framework and benchmark. At the end, this article delineates
+the challenges currently faced and points out prospective avenues
+for research and development 1.",Yes
+How does RAG improve large language models?,2312.10997.pdf,1,"to the user’s query. These articles, combined with the original
+question, form a comprehensive prompt that empowers LLMs
+to generate a well-informed answer.
+The RAG research paradigm is continuously evolving, and
+we categorize it into three stages: Naive RAG, Advanced
+RAG, and Modular RAG, as showed in Figure 3. Despite
+RAG method are cost-effective and surpass the performance
+of the native LLM, they also exhibit several limitations.
+The development of Advanced RAG and Modular RAG is
+a response to these specific shortcomings in Naive RAG.
+A. Naive RAG
+The Naive RAG research paradigm represents the earli-
+est methodology, which gained prominence shortly after the",Yes
+How does RAG improve large language models?,2312.10997.pdf,0,"lation. By referencing external knowledge, RAG effectively
+reduces the problem of generating factually incorrect content.
+Its integration into LLMs has resulted in widespread adoption,
+establishing RAG as a key technology in advancing chatbots
+and enhancing the suitability of LLMs for real-world applica-
+tions.
+RAG technology has rapidly developed in recent years, and
+the technology tree summarizing related research is shown
+Corresponding Author.Email:haofen.wang@tongji.edu.cn
+1Resources are available at https://github.com/Tongji-KGLLM/
+RAG-Survey
+in Figure 1. The development trajectory of RAG in the era
+of large models exhibits several distinct stage characteristics.
+Initially, RAG’s inception coincided with the rise of the
+Transformer architecture, focusing on enhancing language
+models by incorporating additional knowledge through Pre-
+Training Models (PTM). This early stage was characterized
+by foundational work aimed at refining pre-training techniques",Yes
+How does RAG improve large language models?,2312.10997.pdf,1,"and embedding optimization. Section IV concentrates on post-
+retrieval process and LLM fine-tuning in generation. Section V
+analyzes the three augmentation processes. Section VI focuses
+on RAG’s downstream tasks and evaluation system. Sec-
+tion VII mainly discusses the challenges that RAG currently
+faces and its future development directions. At last, the paper
+concludes in Section VIII.
+II. OVERVIEW OF RAG
+A typical application of RAG is illustrated in Figure 2.
+Here, a user poses a question to ChatGPT about a recent,
+widely discussed news. Given ChatGPT’s reliance on pre-
+training data, it initially lacks the capacity to provide up-
+dates on recent developments. RAG bridges this information
+gap by sourcing and incorporating knowledge from external
+databases. In this case, it gathers relevant news articles related
+to the user’s query. These articles, combined with the original
+question, form a comprehensive prompt that empowers LLMs
+to generate a well-informed answer.",Yes
+How does RAG improve large language models?,2312.10997.pdf,16,"large language models,” arXiv preprint arXiv:2310.06117, 2023.
+[11] L. Gao, X. Ma, J. Lin, and J. Callan, “Precise zero-shot dense retrieval
+without relevance labels,” arXiv preprint arXiv:2212.10496, 2022.
+[12] V. Blagojevi, “Enhancing rag pipelines in haystack: Introducing diver-
+sityranker and lostinthemiddleranker,” https://towardsdatascience.com/
+enhancing-rag-pipelines-in-haystack-45f14e2bc9f5, 2023.
+[13] W. Yu, D. Iter, S. Wang, Y. Xu, M. Ju, S. Sanyal, C. Zhu, M. Zeng,
+and M. Jiang, “Generate rather than retrieve: Large language models
+are strong context generators,” arXiv preprint arXiv:2209.10063, 2022.
+[14] Z. Shao, Y. Gong, Y. Shen, M. Huang, N. Duan, and W. Chen,
+“Enhancing retrieval-augmented large language models with iterative
+retrieval-generation synergy,” arXiv preprint arXiv:2305.15294, 2023.
+[15] X. Wang, Q. Yang, Y. Qiu, J. Liang, Q. He, Z. Gu, Y. Xiao,
+and W. Wang, “Knowledgpt: Enhancing large language models with",No
+How does RAG improve large language models?,2402.19473.pdf,8,"process of providing responses to posed questions by drawing
+from a vast and comprehensive collection of textual sources.
+FiD [35] and REALM [33] identify the top-k most pertinent
+article snippets based on the query and forward each snippet
+along with the question to LLMs to generate k responses.
+These responses are then synthesized into a final answer.
+Toutanova et al. [190] substituted the text corpus in REALM
+with subgraphs from a knowledge graph, yielding impressive
+results. As shown in Fig. 5, RETRO [36] employs attention
+mechanisms to integrate the question with relevant retrieved
+documents within the model to produce the final answer.
+SKR [183] observes that using RAG does not invariably
+benefit question answering and thus explored guiding the
+model to evaluate its grasp of pertinent knowledge, subse-
+quently adapting its use of external resources for retrieval
+enhancement. TOG [191] introduces an innovative knowledge
+graph-augmented LLM framework, which excels by fostering",Yes
+What are the benefits of retrieval augmented generation?,2402.19473.pdf,0,"tory [29]. The retrievable knowledge acts as non-parametric
+memory, which is easily updatable, accommodates extensive
+long-tail knowledge, and can encode confidential data. More-
+over, retrieval can lower generation costs. RAG can reduce
+the size of large models [30], support long contexts [31], and
+eliminate certain generation steps [32].
+A typical RAG process is depicted in Fig. 1. Given an input
+query, the retriever identifies relevant data sources, and the re-
+trieved information interacts with the generator to improve the
+generation process. There are several foundational paradigms
+(foundations in short) according to how the retrieved results
+augment the generation: they can serve as augmented input
+to the generator [33], [34]; they can join at the middle
+stage of generation as latent representations [35], [36]; they
+can contribute to the final generation results in the form of
+logits [37], [38]; they can even influence or omit certain",Yes
+What are the benefits of retrieval augmented generation?,2312.10997.pdf,16,"retrieval-generation synergy,” arXiv preprint arXiv:2305.15294, 2023.
+[15] X. Wang, Q. Yang, Y. Qiu, J. Liang, Q. He, Z. Gu, Y. Xiao,
+and W. Wang, “Knowledgpt: Enhancing large language models with
+retrieval and storage access on knowledge bases,” arXiv preprint
+arXiv:2308.11761, 2023.
+[16] A. H. Raudaschl, “Forget rag, the future
+is rag-fusion,” https://towardsdatascience.com/
+forget-rag-the-future-is-rag-fusion-1147298d8ad1, 2023.
+[17] X. Cheng, D. Luo, X. Chen, L. Liu, D. Zhao, and R. Yan, “Lift
+yourself up: Retrieval-augmented text generation with self memory,”
+arXiv preprint arXiv:2305.02437, 2023.
+[18] S. Wang, Y. Xu, Y. Fang, Y. Liu, S. Sun, R. Xu, C. Zhu, and
+M. Zeng, “Training data is more valuable than you think: A simple
+and effective method by retrieving from training data,” arXiv preprint
+arXiv:2203.08773, 2022.
+[19] X. Li, E. Nie, and S. Liang, “From classification to generation:
+Insights into crosslingual retrieval augmented icl,” arXiv preprint
+arXiv:2311.06595, 2023.",No
+What are the benefits of retrieval augmented generation?,2312.10997.pdf,0,"generation, particularly for knowledge-intensive tasks, and allows
+for continuous knowledge updates and integration of domain-
+specific information. RAG synergistically merges LLMs’ intrin-
+sic knowledge with the vast, dynamic repositories of external
+databases. This comprehensive review paper offers a detailed
+examination of the progression of RAG paradigms, encompassing
+the Naive RAG, the Advanced RAG, and the Modular RAG.
+It meticulously scrutinizes the tripartite foundation of RAG
+frameworks, which includes the retrieval, the generation and the
+augmentation techniques. The paper highlights the state-of-the-
+art technologies embedded in each of these critical components,
+providing a profound understanding of the advancements in RAG
+systems. Furthermore, this paper introduces up-to-date evalua-
+tion framework and benchmark. At the end, this article delineates
+the challenges currently faced and points out prospective avenues
+for research and development 1.",Yes
+What are the benefits of retrieval augmented generation?,2402.19473.pdf,15,"2) Extra Overhead: While retrieval can reduce generation
+costs in certain cases [30]–[32], it incurs non-negligible over-
+head in most cases. In other words, the retrieval and interaction
+processes increase latency inevitably. This is amplified when
+RAG is combined with complex enhancement methods, such
+as recursive retrieval [346] and iterative RAG [186]. Further-
+more, as the scale of retrieval sources expands, the storage
+and access complexity will also increase [347]. Such overhead
+hampers the practicality of RAG in real-time services that are
+sensitive to latency.
+3) The Gap between Retrievers and Generators: Since the
+objectives of retrievers and generators may not align, and their
+latent spaces might differ, designing their interaction requires
+meticulous design and optimization. Current approaches either
+disentangle retrieval and generation or integrate them at an
+intermediate stage. While the former is more modular, the",No
+What are the benefits of retrieval augmented generation?,2312.10997.pdf,2,"query may not suffice to acquire adequate context information.
+Moreover, there’s a concern that generation models might
+overly rely on augmented information, leading to outputs that
+simply echo retrieved content without adding insightful or
+synthesized information.
+B. Advanced RAG
+Advanced RAG introduces specific improvements to over-
+come the limitations of Naive RAG. Focusing on enhancing re-
+trieval quality, it employs pre-retrieval and post-retrieval strate-
+gies. To tackle the indexing issues, Advanced RAG refines
+its indexing techniques through the use of a sliding window
+approach, fine-grained segmentation, and the incorporation of
+metadata. Additionally, it incorporates several optimization
+methods to streamline the retrieval process [8].",No
+What is the role of a retriever in a RAG system?,2311.09476.pdf,0,"Typically, a RAG system consists of a retriever and
+a downstream language model (LM). Given a user
+question, the retriever finds relevant passages from
+a corpus and the LM uses these passages to gener-
+ate a response. This formulation admits a multitude
+of choices: what retrieval model to use, how to di-
+vide the documents into retrieval chunks, and how
+to prompt or finetune the LM to use the retrieved
+information, to name only a few of the simplest
+design decisions.
+∗Project started during research internship at Databricks
+The best design for a RAG system is not neces-
+sarily universal across data domains, corpus sizes,
+and cost/latency budgets. To tune their own RAG
+systems, practitioners traditionally need hand an-
+notations for test questions, passages to retrieve
+(to assess the retriever), and responses to generate,
+labeled specifically for their target domain. Alter-
+natively, they may evaluate different approaches in
+production by collecting human preferences that",Yes
+What is the role of a retriever in a RAG system?,2402.19473.pdf,2,"the input query and searches for relevant information; (ii) then,
+the original query and the retrieval results are fed into the
+generator through a specific augmentation methodology; (iii)
+finally, the generator produces the desired outcomes.
+B. Generator
+The remarkable performance of generative AI across di-
+verse tasks has ushered in the era of AIGC. The generation
+module plays a crucial role within the RAG system. Different
+generative models are applied for different scenarios, such
+as transformer models for text-to-text tasks, VisualGPT [62]
+for image-to-text tasks, Stable Diffusion [10] for text-to-
+image tasks, Codex [2] for text-to-code tasks, etc. Here we
+introduce 4 typical generators that are frequently used in RAG:
+transformer model, LSTM, diffusion model, and GAN.
+1) Transformer Model: Transformer models are one of the
+best performing models in the field of Natural Language Pro-
+cessing (NLP), consisting of self-attention mechanisms, feed-",Yes
+What is the role of a retriever in a RAG system?,2005.11401.pdf,4,"retriever is initialized using DPR’s retriever, which uses retrieval supervision on Natural Questions
+and TriviaQA. RAG compares favourably to the DPR QA system, which uses a BERT-based “cross-
+encoder” to re-rank documents, along with an extractive reader. RAG demonstrates that neither a
+re-ranker nor extractive reader is necessary for state-of-the-art performance.
+There are several advantages to generating answers even when it is possible to extract them. Docu-
+ments with clues about the answer but do not contain the answer verbatim can still contribute towards
+a correct answer being generated, which is not possible with standard extractive approaches, leading
+5",Yes
+What is the role of a retriever in a RAG system?,2402.19473.pdf,0,"tory [29]. The retrievable knowledge acts as non-parametric
+memory, which is easily updatable, accommodates extensive
+long-tail knowledge, and can encode confidential data. More-
+over, retrieval can lower generation costs. RAG can reduce
+the size of large models [30], support long contexts [31], and
+eliminate certain generation steps [32].
+A typical RAG process is depicted in Fig. 1. Given an input
+query, the retriever identifies relevant data sources, and the re-
+trieved information interacts with the generator to improve the
+generation process. There are several foundational paradigms
+(foundations in short) according to how the retrieved results
+augment the generation: they can serve as augmented input
+to the generator [33], [34]; they can join at the middle
+stage of generation as latent representations [35], [36]; they
+can contribute to the final generation results in the form of
+logits [37], [38]; they can even influence or omit certain",Yes
+What is the role of a retriever in a RAG system?,2402.19473.pdf,2,"generators. Section III presents RAG foundations and further
+enhancements on RAG. Section IV reviews existing research
+on RAG across various applications. Section V investigates the
+benchmark frameworks for RAG. Section VI discusses current
+limitations of RAG and potential future directions. Finally,
+Section VII concludes this paper.
+II. PRELIMINARY
+In this section, we provide an overview of the general RAG
+architecture and explore the generators and the retrievers in
+today’s RAG-based AIGC.
+A. Overview
+As shown in Fig. 1, the entire RAG system consists of
+two core modules: the retriever and the generator, where the
+retriever searches for relevant information from the data store
+and the generator produces the required contents. The RAG
+process unfolds as follows: (i) the retriever initially receives
+the input query and searches for relevant information; (ii) then,
+the original query and the retrieval results are fed into the
+generator through a specific augmentation methodology; (iii)",Yes
+How can RAG systems be evaluated?,2312.10997.pdf,11,"used to evaluate answer quality [26], [32], [52], [78]. Tools
+like RALLE, designed for the automatic evaluation of RAG
+applications, similarly base their assessments on these task-
+specific metrics [160]. Despite this, there is a notable paucity
+of research dedicated to evaluating the distinct characteristics
+of RAG models.The main evaluation objectives include:
+Retrieval Quality. Evaluating the retrieval quality is crucial
+for determining the effectiveness of the context sourced by
+the retriever component. Standard metrics from the domains
+of search engines, recommendation systems, and information
+retrieval systems are employed to measure the performance of
+the RAG retrieval module. Metrics such as Hit Rate, MRR, and
+NDCG are commonly utilized for this purpose [161], [162].
+Generation Quality. The assessment of generation quality
+centers on the generator’s capacity to synthesize coherent and
+relevant answers from the retrieved context. This evaluation",Yes
+How can RAG systems be evaluated?,2311.09476.pdf,13,"Figure 2: RAG Systems Evaluation on NQ - Context Relevance
+Figure 3: RAG Systems Evaluation on NQ - Answer Relevance",Yes
+How can RAG systems be evaluated?,2312.10997.pdf,13,"14
+TABLE III
+SUMMARY OF METRICS APPLICABLE FOR EVALUATION ASPECTS OF RAG
+Context
+Relevance Faithfulness Answer Relevance Noise Robustness Negative Rejection Information Integration Counterfactual Robustness
+Accuracy ✓ ✓ ✓ ✓ ✓ ✓ ✓
+EM ✓
+Recall ✓
+Precision ✓ ✓
+R-Rate ✓
+Cosine Similarity ✓
+Hit Rate ✓
+MRR ✓
+NDCG ✓
+BLEU ✓ ✓ ✓
+ROUGE/ROUGE-L ✓ ✓ ✓
+The specific metrics for each evaluation aspect are sum-
+marized in Table III. It is essential to recognize that these
+metrics, derived from related work, are traditional measures
+and do not yet represent a mature or standardized approach for
+quantifying RAG evaluation aspects. Custom metrics tailored
+to the nuances of RAG models, though not included here, have
+also been developed in some evaluation studies.
+D. Evaluation Benchmarks and Tools
+A series of benchmark tests and tools have been proposed
+to facilitate the evaluation of RAG.These instruments furnish
+quantitative metrics that not only gauge RAG model perfor-",Yes
+How can RAG systems be evaluated?,2312.10997.pdf,11,"which collectively inform the evaluation of the two principal
+targets of the RAG model: retrieval and generation.
+1) Quality Scores: Quality scores include context rele-
+vance, answer faithfulness, and answer relevance. These qual-
+ity scores evaluate the efficiency of the RAG model from
+different perspectives in the process of information retrieval
+and generation [164]–[166].
+Context Relevance evaluates the precision and specificity
+of the retrieved context, ensuring relevance and minimizing
+processing costs associated with extraneous content.
+Answer Faithfulness ensures that the generated answers
+remain true to the retrieved context, maintaining consistency
+and avoiding contradictions.
+Answer Relevance requires that the generated answers are
+directly pertinent to the posed questions, effectively addressing
+the core inquiry.
+2) Required Abilities: RAG evaluation also encompasses
+four abilities indicative of its adaptability and efficiency:",Yes
+How can RAG systems be evaluated?,2312.10997.pdf,16,"17
+The growing ecosystem of RAG is evidenced by the rise in
+RAG-centric AI applications and the continuous development
+of supportive tools. As RAG’s application landscape broadens,
+there is a need to refine evaluation methodologies to keep
+pace with its evolution. Ensuring accurate and representative
+performance assessments is crucial for fully capturing RAG’s
+contributions to the AI research and development community.
+REFERENCES
+[1] N. Kandpal, H. Deng, A. Roberts, E. Wallace, and C. Raffel, “Large
+language models struggle to learn long-tail knowledge,” in Interna-
+tional Conference on Machine Learning. PMLR, 2023, pp. 15 696–
+15 707.
+[2] Y. Zhang, Y. Li, L. Cui, D. Cai, L. Liu, T. Fu, X. Huang, E. Zhao,
+Y. Zhang, Y. Chen et al., “Siren’s song in the ai ocean: A survey on hal-
+lucination in large language models,” arXiv preprint arXiv:2309.01219,
+2023.
+[3] D. Arora, A. Kini, S. R. Chowdhury, N. Natarajan, G. Sinha, and
+A. Sharma, “Gar-meets-rag paradigm for zero-shot information re-",No
