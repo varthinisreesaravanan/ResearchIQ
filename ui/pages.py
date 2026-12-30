@@ -20,38 +20,34 @@ def _theme() -> str:
 
 def render_auth() -> None:
     theme_name = st.session_state.get("theme", "dark")
-    # Keep a visible appearance switch on the unauthenticated screen.
-    cols = st.columns([1, 1, 1])
-    with cols[2]:
+    # Use paired Streamlit columns so the account card and research visual
+    # stay responsive while preserving the existing form behavior.
+    left, right = st.columns([1, 1], gap="large")
+    with left:
         choice = st.radio(
-            "Theme",
-            ["Dark", "Light"],
+            "Theme", ["Dark", "Light"],
             index=0 if theme_name == "dark" else 1,
-            key="auth_theme_selector",
-            horizontal=True,
+            key="auth_theme_selector", horizontal=True,
             label_visibility="collapsed",
         )
-    new_theme = "dark" if choice == "Dark" else "light"
-    if new_theme != theme_name:
-        st.session_state["theme"] = new_theme
-        st.query_params["theme"] = new_theme
-        st.rerun()
+        new_theme = "dark" if choice == "Dark" else "light"
+        if new_theme != theme_name:
+            st.session_state["theme"] = new_theme
+            st.query_params["theme"] = new_theme
+            st.rerun()
 
-    st.markdown(
-        components.section_header(
-            "ResearchIQ", "Sign in to your private research workspace", "Dynamic multi-user RAG"
-        ),
-        unsafe_allow_html=True,
-    )
-
-    center = st.columns([1, 2, 1])[1]
-    with center:
+        st.markdown(
+            components.section_header(
+                "ResearchIQ", "Sign in to your private research workspace", "Dynamic multi-user RAG"
+            ),
+            unsafe_allow_html=True,
+        )
         tabs = st.tabs(["Sign in", "Create account"])
 
         with tabs[0]:
             with st.form("login_form", clear_on_submit=False):
                 st.text_input("Email", key="login_email", placeholder="name@university.edu")
-                st.text_input("Password", key="login_password", type="password")
+                st.text_input("Password", key="login_password", type="password", autocomplete="off")
                 submitted = st.form_submit_button("Sign in", use_container_width=True, type="primary")
             if submitted:
                 user = auth.authenticate(
@@ -73,8 +69,8 @@ def render_auth() -> None:
             with st.form("register_form", clear_on_submit=False):
                 st.text_input("Full name", key="register_name", placeholder="Your full name")
                 st.text_input("Email", key="register_email", placeholder="name@university.edu")
-                st.text_input("Password", key="register_password", type="password", placeholder="At least 6 characters")
-                st.text_input("Confirm password", key="register_password_confirm", type="password")
+                st.text_input("Password", key="register_password", type="password", placeholder="At least 6 characters", autocomplete="new-password")
+                st.text_input("Confirm password", key="register_password_confirm", type="password", autocomplete="new-password")
                 submitted = st.form_submit_button("Create account", use_container_width=True, type="primary")
             if submitted:
                 try:
@@ -95,6 +91,36 @@ def render_auth() -> None:
                     st.query_params["theme"] = st.session_state.get("theme", "dark")
                     st.success("Account created. Welcome to ResearchIQ.")
                     st.rerun()
+
+    with right:
+        st.markdown(
+            '''<div class="ri-auth-visual">
+              <div class="ri-orbit ri-orbit-one"></div><div class="ri-orbit ri-orbit-two"></div>
+              <div class="ri-visual-glow"></div>
+              <div class="ri-research-graphic" aria-hidden="true">
+                <svg viewBox="0 0 520 420" role="img" aria-label="Connected research papers and insights">
+                  <defs>
+                    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263b72"/><stop offset="1" stop-color="#111a34"/></linearGradient>
+                    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+                  </defs>
+                  <path class="ri-link" d="M142 112 252 190 376 112M252 190 150 304M252 190 372 305"/>
+                  <circle class="ri-node-glow" cx="252" cy="190" r="55" filter="url(#soft)"/>
+                  <g class="ri-paper paper-a"><rect x="85" y="56" width="114" height="136" rx="12"/><path d="M105 89h74M105 104h62M105 127h74M105 142h52M105 166h67"/></g>
+                  <g class="ri-paper paper-b"><rect x="320" y="55" width="114" height="136" rx="12"/><path d="M340 89h74M340 104h62M340 127h74M340 142h52M340 166h67"/></g>
+                  <g class="ri-paper paper-c"><rect x="91" y="244" width="114" height="136" rx="12"/><path d="M111 277h74M111 292h62M111 315h74M111 330h52M111 354h67"/></g>
+                  <g class="ri-paper paper-d"><rect x="314" y="244" width="114" height="136" rx="12"/><path d="M334 277h74M334 292h62M334 315h74M334 330h52M334 354h67"/></g>
+                  <circle class="ri-core" cx="252" cy="190" r="39"/><text x="252" y="197" text-anchor="middle">IQ</text>
+                  <circle class="ri-spark" cx="251" cy="108" r="4"/><circle class="ri-spark delay" cx="294" cy="265" r="4"/>
+                </svg>
+              </div>
+              <div class="ri-visual-copy"><span>YOUR KNOWLEDGE, CONNECTED</span>
+                <h2>Research with<br/>the whole picture.</h2>
+                <p>Bring your papers together. Find the signal, follow the sources, and move your ideas forward.</p>
+              </div>
+              <div class="ri-visual-foot"><span class="ri-live-dot"></span> A clearer view of your research</div>
+            </div>''',
+            unsafe_allow_html=True,
+        )
 
 
 def render_home(user: dict[str, Any]) -> None:

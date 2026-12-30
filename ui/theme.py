@@ -24,6 +24,9 @@ TOKENS: dict[str, dict[str, str]] = {
         "chart-secondary": "#3ddc97",
         "chart-accent": "#ffc861",
         "shadow": "0 18px 44px rgba(0,0,0,0.35)",
+        "auth-visual-bg": "radial-gradient(ellipse at 52% 39%, rgba(73, 105, 219, .19), transparent 43%), linear-gradient(145deg, #1c284c, #0a0f1e)",
+        "auth-input-bg": "rgba(0,0,0,0.22)",
+        "auth-button-bg": "#6c8cff",
     },
     "light": {
         "bg-gradient": "radial-gradient(circle at 15% 10%, #e9efff 0%, #f7f9fc 45%, #eef1f7 100%)",
@@ -44,6 +47,9 @@ TOKENS: dict[str, dict[str, str]] = {
         "chart-secondary": "#159a62",
         "chart-accent": "#b97700",
         "shadow": "0 18px 44px rgba(15,25,50,0.12)",
+        "auth-visual-bg": "radial-gradient(ellipse at 52% 39%, rgba(91, 119, 242, .12), transparent 43%), linear-gradient(145deg, #e8edfa, #f7f9fc)",
+        "auth-input-bg": "rgba(255,255,255,0.58)",
+        "auth-button-bg": "#243b8f",
     },
 }
 
