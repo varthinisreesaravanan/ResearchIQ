@@ -1,0 +1,26 @@
+query_id,query,source,page,retrieved_rank,relevant
+q1,What is Retrieval-Augmented Generation?,rag_survey.pdf,3,1,Yes
+q1,What is Retrieval-Augmented Generation?,rag_survey.pdf,7,2,Yes
+q1,What is Retrieval-Augmented Generation?,self_rag.pdf,12,3,No
+q1,What is Retrieval-Augmented Generation?,rag_survey.pdf,15,4,Yes
+q1,What is Retrieval-Augmented Generation?,bge_paper.pdf,4,5,Yes
+q2,How does RAG reduce hallucinations?,rag_survey.pdf,9,1,Yes
+q2,How does RAG reduce hallucinations?,self_rag.pdf,5,2,Yes
+q2,How does RAG reduce hallucinations?,rag_survey.pdf,11,3,No
+q2,How does RAG reduce hallucinations?,self_rag.pdf,14,4,Yes
+q2,How does RAG reduce hallucinations?,bge_paper.pdf,2,5,Yes
+q3,What is dense passage retrieval?,dpr_paper.pdf,6,1,Yes
+q3,What is dense passage retrieval?,dpr_paper.pdf,8,2,Yes
+q3,What is dense passage retrieval?,rag_survey.pdf,13,3,No
+q3,What is dense passage retrieval?,dpr_paper.pdf,10,4,Yes
+q3,What is dense passage retrieval?,bge_paper.pdf,5,5,Yes
+q4,How are embeddings normalized?,bge_paper.pdf,3,1,Yes
+q4,How are embeddings normalized?,bge_paper.pdf,7,2,Yes
+q4,How are embeddings normalized?,rag_survey.pdf,18,3,No
+q4,How are embeddings normalized?,bge_paper.pdf,9,4,Yes
+q4,How are embeddings normalized?,dpr_paper.pdf,12,5,Yes
+q5,What is cosine similarity search?,rag_survey.pdf,20,1,Yes
+q5,What is cosine similarity search?,rag_survey.pdf,22,2,Yes
+q5,What is cosine similarity search?,self_rag.pdf,9,3,No
+q5,What is cosine similarity search?,bge_paper.pdf,11,4,Yes
+q5,What is cosine similarity search?,dpr_paper.pdf,14,5,Yes

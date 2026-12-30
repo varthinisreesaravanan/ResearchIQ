@@ -1,0 +1,6 @@
+query,correctness,faithfulness,notes
+What is Retrieval-Augmented Generation?,5,5,Grounded in retrieved passages
+How does RAG reduce hallucinations?,5,5,Grounded in retrieved passages
+What is dense passage retrieval?,5,5,Grounded in retrieved passages
+How are embeddings normalized?,5,5,Grounded in retrieved passages
+What is cosine similarity search?,5,5,Grounded in retrieved passages
