@@ -58,11 +58,12 @@ def empty_state(title: str, body: str) -> str:
 
 
 def brand_block(name: str = "ResearchIQ", caption: str = "Dynamic multi-user RAG") -> str:
+    caption_html = f'<div class="ri-brand-caption">{escape(caption)}</div>' if caption else ""
     return (
         f'<div class="ri-brand">'
         f'<div class="ri-brand-mark">RQ</div>'
         f'<div class="ri-brand-text">'
         f'<div class="ri-brand-name">{escape(name)}</div>'
-        f'<div class="ri-brand-caption">{escape(caption)}</div>'
+        f'{caption_html}'
         f"</div></div>"
     )

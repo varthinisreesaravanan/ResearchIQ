@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import os
 from pathlib import Path
 from typing import Any
@@ -9,7 +10,9 @@ from typing import Any
 import altair as alt
 import pandas as pd
 import streamlit as st
+from pypdf import PdfReader
 
+from src import comparison
 from ui import auth, components, data, theme
 from ui.data import EMBEDDING_MODEL, TOP_K
 
@@ -406,13 +409,14 @@ def render_assistant(user: dict[str, Any]) -> None:
                     _ask_question(user, prompt)
                     st.rerun()
 
-    for message in st.session_state.get("messages", []):
+    for message_position, message in enumerate(st.session_state.get("messages", [])):
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
             if message["role"] == "assistant" and message.get("sources"):
                 st.markdown(components.citation_pills(message["sources"]), unsafe_allow_html=True)
-                with st.expander("Sources", expanded=False):
-                    _render_sources(user["id"], message["sources"])
+                evidence_scope = f"chat_{message_position}"
+                _render_sources(user["id"], message["sources"], evidence_scope,
+                                statement=message["content"])
 
     question = st.chat_input("Ask a question about your papers")
     if question:
@@ -423,13 +427,14 @@ def render_assistant(user: dict[str, Any]) -> None:
 def _ask_question(user: dict[str, Any], question: str) -> None:
     try:
         with st.spinner("Retrieving evidence and generating an answer..."):
-            answer, sources, _ = data.answer_question(user["id"], question)
+            answer, sources, retrieved = data.answer_question(user["id"], question)
     except (data.DataError, Exception) as exc:
         st.error(str(exc))
         return
     st.session_state.setdefault("messages", [])
     st.session_state["messages"].append({"role": "user", "content": question})
-    st.session_state["messages"].append({"role": "assistant", "content": answer, "sources": sources})
+    st.session_state["messages"].append({"role": "assistant", "content": answer,
+                                         "sources": sources, "evidence": retrieved})
 
 
 def _starter_prompts(user_id: str, focus: str | None = None) -> list[str]:
@@ -445,19 +450,184 @@ def _starter_prompts(user_id: str, focus: str | None = None) -> list[str]:
     return starters
 
 
-def _render_sources(user_id: str, sources: list[dict[str, Any]]) -> None:
-    for source in sources:
+def _render_sources(
+    user_id: str,
+    sources: list[dict[str, Any]],
+    scope: str = "evidence",
+    statement: str = "",
+) -> None:
+    for position, source in enumerate(sources):
         name = source.get("source", "unknown")
         page = int(source.get("page", 0)) + 1
         path = data.safe_paper_path(user_id, name)
-        st.markdown(f"- **{name}** · page {page}")
+        label = f"Open evidence · {name} · p. {page}"
+        source_scope = f"{scope}_{position}"
+        if st.button(label, key=f"cite_{scope}_{position}_{name}_{page}", use_container_width=False):
+            st.session_state["selected_evidence"] = {
+                **source, "scope": source_scope, "statement": statement,
+            }
         if path.exists():
-            st.download_button(
-                f"Download {name}",
-                data=path.read_bytes(),
-                file_name=name,
-                key=f"download_{name}_{source.get('page')}",
-            )
+            st.caption(f"Source: {name}, page {page}")
+        _show_selected_evidence(user_id, source_scope)
+
+
+def _show_selected_evidence(user_id: str, scope: str | None = None) -> None:
+    selected = st.session_state.get("selected_evidence")
+    if not selected or (scope and selected.get("scope") != scope):
+        return
+    name = selected.get("source", "")
+    page_index = int(selected.get("page", 0))
+    try:
+        path = data.safe_paper_path(user_id, name)
+    except data.DataError:
+        st.error("This source is not available in your workspace.")
+        return
+    if not path.exists():
+        st.warning("The original PDF is no longer in this workspace.")
+        return
+    passages = selected.get("passages") or []
+    if not passages:
+        try:
+            content = data.extract_pdf(path)
+            passages = [p.text for p in content.pages if p.index == page_index]
+        except data.DataError:
+            passages = []
+    st.markdown("#### Citation evidence")
+    st.markdown(f"**{name} · page {page_index + 1}**")
+    if selected.get("statement"):
+        st.markdown("**Related answer**")
+        st.info(selected["statement"])
+    if passages:
+        st.markdown("**Supporting passage**")
+        for passage in passages:
+            st.markdown(f"> {passage}")
+    else:
+        st.info("No extractable text is available for this PDF page.")
+    st.download_button("Download original PDF", path.read_bytes(), file_name=name,
+                       key=f"evidence_pdf_{scope or 'viewer'}_{name}_{page_index}")
+    try:
+        try:
+            reader = PdfReader(str(path))
+            total_pages = len(reader.pages)
+        except Exception as exc:
+            st.error(f"Could not open the original PDF: {exc}")
+            return
+        if page_index < 0 or page_index >= total_pages:
+            st.error("The cited page is outside the current PDF.")
+            return
+        st.caption(f"Original PDF page {page_index + 1} of {total_pages}")
+        original_pdf_url = _original_pdf_data_uri(path, page_index + 1)
+        st.markdown(
+            '<a class="ri-pdf-open-link" '
+            f'href="{original_pdf_url}" '
+            'target="_blank" rel="noopener">Open original PDF at cited page</a>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<iframe title="Original uploaded PDF at cited page" '
+            f'src="{original_pdf_url}" '
+            'width="100%" height="700" style="border:1px solid #9aa9cc;'
+            'border-radius:12px;background:white"></iframe>',
+            unsafe_allow_html=True,
+        )
+    except Exception as exc:
+        st.error(f"Could not open this PDF page: {exc}")
+
+
+def render_comparison(user: dict[str, Any]) -> None:
+    st.markdown(components.section_header(
+        "Multi-Paper Comparison",
+        "Compare indexed papers using evidence retrieved from your private library.",
+        "ResearchIQ v5.0",
+    ), unsafe_allow_html=True)
+    papers = [paper.name for paper in data.list_papers(user["id"]) if paper.indexed]
+    if len(papers) < 2:
+        st.info("Index at least two of your own PDFs on My Papers before comparing them.")
+        return
+    if st.button("Clear chat", key="clear_comparison_chat"):
+        st.session_state.pop("comparison_result", None)
+        st.session_state["comparison_question"] = ""
+        st.session_state.pop("selected_evidence", None)
+        st.rerun()
+    selected = st.multiselect("Select indexed papers", papers, key="comparison_papers")
+    col_auto, col_hint = st.columns([1, 3])
+    with col_auto:
+        automatic = st.button("Automatic comparison", type="primary", use_container_width=True)
+    with col_hint:
+        st.caption("Covers objectives, methods, algorithms, datasets, results, limitations, future work, similarities, and differences.")
+    question = st.text_area("Ask a custom comparison question", key="comparison_question",
+                            placeholder="Compare the datasets and experimental results across these papers.")
+    custom = st.button("Generate comparison", key="generate_custom_comparison")
+    if automatic or custom:
+        if len(selected) < 2:
+            st.error("Select at least two indexed papers.")
+            return
+        try:
+            with st.spinner("Retrieving evidence from each selected paper and building the comparison…"):
+                answer, citations, _ = comparison.compare_papers(
+                    user["id"], selected, question=question, automatic=automatic
+                )
+            st.session_state["comparison_result"] = {
+                "answer": answer, "citations": citations,
+                "papers": list(selected), "title": "ResearchIQ Paper Comparison",
+            }
+        except Exception as exc:
+            st.error(f"Comparison could not be generated: {exc}")
+    result = st.session_state.get("comparison_result")
+    if result:
+        st.markdown("### Comparison report")
+        st.caption("Compared: " + " · ".join(result["papers"]))
+        st.markdown(result["answer"])
+        st.markdown("### Cited evidence")
+        _render_sources(user["id"], result["citations"], "comparison",
+                        statement=result["answer"])
+        try:
+            pdf_bytes = comparison.build_report_pdf(result["title"], result["answer"], result["citations"])
+            st.download_button("Download comparison report as PDF", pdf_bytes,
+                               file_name="researchiq_comparison.pdf", mime="application/pdf",
+                               key="download_comparison_report")
+        except Exception as exc:
+            st.error(f"The report PDF could not be prepared: {exc}")
+
+
+def render_evidence_viewer(user: dict[str, Any]) -> None:
+    st.markdown(components.section_header(
+        "Citation Evidence Viewer",
+        "Open a saved answer’s cited source and inspect the original passage and PDF page.",
+        "Evidence",
+    ), unsafe_allow_html=True)
+    entries = auth.list_questions(user["id"], limit=100)
+    entries = [entry for entry in entries if entry.get("sources")]
+    if not entries:
+        st.info("Ask a question or compare papers to create citations for this viewer.")
+        return
+    clear_col, _ = st.columns([1, 5])
+    with clear_col:
+        if st.button("Clear chat", key="clear_evidence_chat", use_container_width=True):
+            st.session_state["evidence_view_cleared"] = True
+            st.session_state.pop("selected_evidence", None)
+            st.rerun()
+    if st.session_state.get("evidence_view_cleared"):
+        st.info("The answer and evidence were cleared from this view. Saved history is still available.")
+        if st.button("Show saved answers", key="restore_evidence_answers"):
+            st.session_state["evidence_view_cleared"] = False
+            st.rerun()
+        return
+    labels = [f"{entry['created_at']} · {entry['question'][:100]}" for entry in entries]
+    selected_index = st.selectbox("Choose an answer", range(len(entries)),
+                                  format_func=lambda i: labels[i], key="evidence_answer")
+    entry = entries[selected_index]
+    st.markdown("#### Answer")
+    st.markdown(entry["answer"])
+    st.markdown("#### Sources")
+    _render_sources(user["id"], entry["sources"], f"history_{entry['id']}",
+                    statement=entry["answer"])
+
+
+def _original_pdf_data_uri(path: Path, page_number: int) -> str:
+    """Build a browser PDF URL from the unchanged uploaded file and 1-based page."""
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:application/pdf;base64,{encoded}#page={int(page_number)}&view=FitH"
 
 
 def render_recent(user: dict[str, Any]) -> None:
@@ -499,7 +669,8 @@ def render_recent(user: dict[str, Any]) -> None:
                 st.markdown(entry["answer"])
                 if entry.get("sources"):
                     st.markdown(components.citation_pills(entry["sources"]), unsafe_allow_html=True)
-                    _render_sources(user["id"], entry["sources"])
+                    _render_sources(user["id"], entry["sources"], f"recent_{entry['id']}",
+                                    statement=entry["answer"])
             cols = st.columns(2)
             with cols[0]:
                 if st.button("Ask again", key=f"reask_{entry['id']}", use_container_width=True):

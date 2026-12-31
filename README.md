@@ -1,5 +1,11 @@
 # ResearchIQ
 
+## ResearchIQ v5.0 additions
+
+- **Multi-Paper Comparison** retrieves evidence only from the selected indexed PDFs and supports a structured automatic report or repeated custom comparison questions. Reports include filename/page citations and can be downloaded as PDF.
+- **Citation Evidence** lets users open a cited source, inspect the extracted passage, and view the original PDF at the cited page. PDFs without extractable text remain viewable, with an explicit notice that text evidence is unavailable.
+- Answer history stores the retrieved page passages alongside citation metadata so evidence remains available when users return to saved answers.
+
 Dynamic multi-user Retrieval-Augmented Generation (RAG) research paper analysis and question-answering system.
 
 ResearchIQ lets each registered user upload their own PDFs, index them locally with a quantized ONNX embedding model (zero embedding API calls), and ask grounded questions answered by Google Gemini with filename and page-level citations. Every question and cited answer is saved privately per user in SQLite.

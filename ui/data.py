@@ -617,14 +617,24 @@ def save_upload(user_id: str, filename: str, data: bytes) -> Path:
     return target
 
 
-def retrieve(user_id: str, question: str, k: int = TOP_K, embedder: Embedder | None = None) -> list[dict[str, Any]]:
+def retrieve(
+    user_id: str,
+    question: str,
+    k: int = TOP_K,
+    embedder: Embedder | None = None,
+    sources: set[str] | None = None,
+) -> list[dict[str, Any]]:
     _validate_user_id(user_id)
     embedder = get_embedder(embedder)
     index = get_index(user_id, embedder.name)
     if not index or not index.get("chunks"):
         return []
-    vectors = index["vectors"]
-    chunks = index["chunks"]
+    all_chunks = index["chunks"]
+    selected = [i for i, chunk in enumerate(all_chunks) if sources is None or chunk.get("source") in sources]
+    if not selected:
+        return []
+    vectors = index["vectors"][selected]
+    chunks = [all_chunks[i] for i in selected]
     if vectors.shape[0] == 0:
         return []
     query_vector = embedder.embed([question])[0]
@@ -640,16 +650,18 @@ def retrieve(user_id: str, question: str, k: int = TOP_K, embedder: Embedder | N
 
 
 def unique_sources(retrieved: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
-    seen: set[tuple[str, int]] = set()
-    sources: list[dict[str, Any]] = []
+    grouped: dict[tuple[str, int], dict[str, Any]] = {}
     for item in retrieved:
         chunk = item["chunk"]
         key = (chunk["source"], int(chunk["page"]))
-        if key in seen:
-            continue
-        seen.add(key)
-        sources.append({"source": chunk["source"], "page": int(chunk["page"])})
-    return sources
+        record = grouped.setdefault(key, {
+            "source": chunk["source"], "page": int(chunk["page"]),
+            "passages": [],
+        })
+        passage = str(chunk.get("text", "")).strip()
+        if passage and passage not in record["passages"]:
+            record["passages"].append(passage)
+    return list(grouped.values())
 
 
 def answer_question(

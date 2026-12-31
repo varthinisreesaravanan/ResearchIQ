@@ -80,6 +80,19 @@ body:has(.ri-auth-visual) [data-testid="stForm"] {
 .ri-visual-copy p { max-width: 340px; margin: 0 auto; color: var(--muted); line-height: 1.45; font-size: .88rem; }
 .ri-visual-foot { align-self: center; margin-top: .8rem; color: var(--muted); font-size: .74rem; }
 .ri-live-dot { display: inline-block; width: 7px; height: 7px; margin-right: .5rem; border-radius: 50%; background: #6ce3b1; box-shadow: 0 0 12px rgba(108, 227, 177, .75); }
+.ri-pdf-open-link {
+  display: inline-block;
+  margin: .2rem 0 .65rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card-gradient);
+  color: var(--text) !important;
+  font-size: .86rem;
+  font-weight: 650;
+  text-decoration: none !important;
+}
+.ri-pdf-open-link:hover { border-color: var(--primary); color: var(--primary) !important; }
 
 /* Streamlit dims inactive radio and form labels; keep auth copy readable in both themes. */
 body:has(.ri-auth-visual) [data-testid="stRadio"] label,
@@ -181,6 +194,96 @@ body:has(.ri-auth-visual) [data-testid="stTextInput"] button svg path {
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 0.25rem 1rem;
+}
+
+.ri-brand-link,
+.ri-brand-link:hover,
+.ri-brand-link:focus {
+  display: block;
+  color: var(--text) !important;
+  text-decoration: none !important;
+  outline-offset: 4px;
+}
+.ri-brand-link .ri-brand { padding-bottom: 1rem; }
+.ri-brand-link:hover .ri-brand-mark { transform: translateY(-1px); }
+
+[data-testid="stSidebar"] [data-testid="stPopover"] {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  width: 54px;
+  z-index: 1000;
+}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+  gap: .55rem;
+}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+  overflow-y: hidden !important;
+}
+[data-testid="stSidebar"] .ri-sidebar-workspace {
+  margin-bottom: 1rem;
+}
+[data-testid="stSidebar"] [data-testid="stPopover"] button,
+[data-testid="stSidebar"] button[aria-haspopup] {
+  position: relative;
+  width: 54px;
+  min-width: 54px;
+  height: 44px;
+  min-height: 44px;
+  display: flex !important;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-size: 0;
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
+  gap: .2rem !important;
+  overflow: visible;
+  box-shadow: none !important;
+}
+[data-testid="stSidebar"] [data-testid="stPopover"] button svg,
+[data-testid="stSidebar"] button[aria-haspopup] svg {
+  display: none !important;
+}
+[data-testid="stSidebar"] [data-testid="stPopover"] button svg:first-of-type,
+[data-testid="stSidebar"] button[aria-haspopup] svg:first-of-type {
+  display: block !important;
+  width: 24px;
+  height: 24px;
+  color: var(--muted) !important;
+  fill: currentColor;
+}
+[data-testid="stSidebar"] [data-testid="stPopover"] button [data-testid="stIconMaterial"],
+[data-testid="stSidebar"] button[aria-haspopup] [data-testid="stIconMaterial"],
+[data-testid="stSidebar"] [data-testid="stPopover"] button .material-symbols-rounded,
+[data-testid="stSidebar"] button[aria-haspopup] .material-symbols-rounded {
+  display: block !important;
+  width: auto;
+  height: auto;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  color: var(--muted) !important;
+  flex: 0 0 auto;
+}
+[data-testid="stSidebar"] [data-testid="stPopover"] button span,
+[data-testid="stSidebar"] [data-testid="stPopover"] button p,
+[data-testid="stSidebar"] button[aria-haspopup] span,
+[data-testid="stSidebar"] button[aria-haspopup] p {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  margin: 0 !important;
+}
+[data-testid="stSidebar"] [data-testid="stPopover"] button:hover,
+[data-testid="stSidebar"] button[aria-haspopup]:hover {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  transform: none;
 }
 
 .ri-brand-mark {

@@ -13,11 +13,13 @@ load_dotenv()
 from ui import auth, components, data, pages, theme
 
 ROOT = Path(__file__).resolve().parent
-ALLOWED_PAGES = {"home", "papers", "assistant", "recent", "insights"}
+ALLOWED_PAGES = {"home", "papers", "assistant", "compare", "evidence", "recent", "insights"}
 PAGE_LABELS = {
     "home": "Home",
     "papers": "My Papers",
     "assistant": "AI Assistant",
+    "compare": "Multi-Paper Comparison",
+    "evidence": "Citation Evidence",
     "recent": "Recent Questions",
     "insights": "Insights",
 }
@@ -30,7 +32,6 @@ def _read_css() -> str:
     return ""
 
 
-@st.cache_data(show_spinner=False)
 def _cached_css() -> str:
     return _read_css()
 
@@ -39,7 +40,12 @@ def _logout() -> None:
     user_id = st.session_state.get("user_id")
     if user_id:
         data.clear_user_cache(user_id)
-    for key in ("user", "user_id", "messages", "pending_question", "saved_uploads"):
+    for key in (
+        "user", "user_id", "messages", "pending_question", "saved_uploads",
+        "assistant_loaded_for", "selected_evidence", "comparison_result",
+        "comparison_papers", "comparison_question", "evidence_answer",
+        "evidence_view_cleared",
+    ):
         st.session_state.pop(key, None)
     st.query_params.pop("page", None)
 
@@ -89,8 +95,12 @@ def main() -> None:
     page = requested
 
     with st.sidebar:
-        st.markdown(components.brand_block(), unsafe_allow_html=True)
-        st.markdown('<div class="ri-nav-label">Workspace</div>', unsafe_allow_html=True)
+        st.markdown(
+            f'<a class="ri-brand-link" href="?page=home&theme={theme_name}" '
+            f'aria-label="ResearchIQ home">{components.brand_block(caption="")}</a>',
+            unsafe_allow_html=True,
+        )
+        st.markdown('<div class="ri-nav-label ri-sidebar-workspace">Workspace</div>', unsafe_allow_html=True)
         for target, label in PAGE_LABELS.items():
             st.button(
                 label,
@@ -101,42 +111,48 @@ def main() -> None:
                 args=(target,),
             )
 
-        st.markdown('<div class="ri-nav-label">Appearance</div>', unsafe_allow_html=True)
-        current = "Dark" if theme_name == "dark" else "Light"
-        choice = st.radio(
-            "Theme",
-            ["Dark", "Light"],
-            index=0 if current == "Dark" else 1,
-            key="theme_selector",
-            horizontal=True,
-            label_visibility="collapsed",
-        )
-        new_theme = "dark" if choice == "Dark" else "light"
-        if new_theme != theme_name:
-            st.session_state["theme"] = new_theme
-            st.query_params["theme"] = new_theme
-            st.rerun()
+        with st.popover(
+            " ",
+            icon=":material/account_circle:",
+            help="Open profile and settings",
+            use_container_width=False,
+            key="profile_menu",
+        ):
+            st.markdown(
+                f'<div class="ri-profile">'
+                f'<div class="ri-profile-name">{components.escape(user["name"])}</div>'
+                f'<div class="ri-profile-email">{components.escape(user["email"])}</div>'
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+            st.markdown('<div class="ri-nav-label">Appearance</div>', unsafe_allow_html=True)
+            current = "Dark" if theme_name == "dark" else "Light"
+            choice = st.radio(
+                "Theme",
+                ["Dark", "Light"],
+                index=0 if current == "Dark" else 1,
+                key="theme_selector",
+                horizontal=True,
+                label_visibility="collapsed",
+            )
+            new_theme = "dark" if choice == "Dark" else "light"
+            if new_theme != theme_name:
+                st.session_state["theme"] = new_theme
+                st.query_params["theme"] = new_theme
+                st.rerun()
 
-        papers = data.list_papers(user["id"], data.EMBEDDING_MODEL)
-        index = data.get_index(user["id"], data.EMBEDDING_MODEL)
-        chunk_count = len(index.get("chunks", [])) if index else 0
-        question_count = auth.count_questions(user["id"])
-        st.markdown(
-            f'<div class="ri-status-pill">'
-            f'<span class="ri-status-dot"></span>'
-            f'{len(papers)} papers · {chunk_count} chunks · {question_count} questions'
-            f"</div>",
-            unsafe_allow_html=True,
-        )
-
-        st.markdown(
-            f'<div class="ri-profile">'
-            f'<div class="ri-profile-name">{components.escape(user["name"])}</div>'
-            f'<div class="ri-profile-email">{components.escape(user["email"])}</div>'
-            f"</div>",
-            unsafe_allow_html=True,
-        )
-        st.button("Log out", key="logout_button", use_container_width=True, on_click=_logout)
+            papers = data.list_papers(user["id"], data.EMBEDDING_MODEL)
+            index = data.get_index(user["id"], data.EMBEDDING_MODEL)
+            chunk_count = len(index.get("chunks", [])) if index else 0
+            question_count = auth.count_questions(user["id"])
+            st.markdown(
+                '<div class="ri-status-pill">'
+                '<span class="ri-status-dot"></span>'
+                f'{len(papers)} papers · {chunk_count} chunks · {question_count} questions'
+                '</div>',
+                unsafe_allow_html=True,
+            )
+            st.button("Log out", key="logout_button", use_container_width=True, on_click=_logout)
 
     if page == "home":
         pages.render_home(user)
@@ -144,6 +160,10 @@ def main() -> None:
         pages.render_papers(user)
     elif page == "assistant":
         pages.render_assistant(user)
+    elif page == "compare":
+        pages.render_comparison(user)
+    elif page == "evidence":
+        pages.render_evidence_viewer(user)
     elif page == "recent":
         pages.render_recent(user)
     elif page == "insights":
